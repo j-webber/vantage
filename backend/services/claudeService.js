@@ -19,9 +19,10 @@ const client = new Anthropic();
 // Temperature: 0.3 — low enough for consistent, structured output; high
 // enough for natural language in summaries and reframe suggestions.
 //
-// max_tokens: 3000 — a full report with 3 strengths, 3 opportunities, and
-// verbatim quotes typically runs 900–1500 tokens. 3000 provides headroom
-// for longer transcripts that produce more evidence.
+// max_tokens: 8000 — a full report with 3 strengths, 3 opportunities, and
+// verbatim quotes typically runs 900–1500 tokens. 8000 provides headroom
+// for longer transcripts that produce more evidence. 3000 was insufficient
+// for detailed calls with long quotes and reframe suggestions.
 // ---------------------------------------------------------------------------
 
 async function analyze({ systemPrompt, userMessage }) {
@@ -33,7 +34,7 @@ async function analyze({ systemPrompt, userMessage }) {
 
   const response = await client.messages.create({
     model: 'claude-sonnet-4-6',
-    max_tokens: 3000,
+    max_tokens: 8000,
     temperature: 0.3,
     system: systemPrompt,
     messages: [
